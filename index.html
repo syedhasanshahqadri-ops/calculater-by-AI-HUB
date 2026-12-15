@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Simple Calculator - AI HUB</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/svg+xml" href="icon.svg">
+    <meta name="theme-color" content="#4a90e2">
+</head>
+<body>
+    <div class="calculator-container">
+        <div class="header">
+            <h2>Calculator</h2>
+            <div class="controls">
+                <button id="install-btn" class="hidden" title="Install App">Install</button>
+                <button id="theme-toggle" title="Toggle Theme">Theme</button>
+                <button id="mode-toggle" title="Toggle Scientific Mode">Sci</button>
+                <button id="history-toggle" title="Toggle History">History</button>
+            </div>
+        </div>
+
+        <div class="display-screen">
+            <div id="previous-operand" class="previous-operand"></div>
+            <div id="current-operand" class="current-operand">0</div>
+        </div>
+
+        <div class="calculator-body">
+            <!-- Scientific Panel -->
+            <div id="scientific-panel" class="scientific-panel hidden">
+                <button class="btn sci-btn" data-action="sin">sin</button>
+                <button class="btn sci-btn" data-action="cos">cos</button>
+                <button class="btn sci-btn" data-action="tan">tan</button>
+                <button class="btn sci-btn" data-action="sqrt">√x</button>
+                <button class="btn sci-btn" data-action="pow">xʸ</button>
+                <button class="btn sci-btn" data-action="square">x²</button>
+                <button class="btn sci-btn" data-action="pi">π</button>
+                <button class="btn sci-btn" data-action="e">e</button>
+                <button class="btn sci-btn" data-action="log">log</button>
+                <button class="btn sci-btn" data-action="ln">ln</button>
+            </div>
+
+            <!-- Standard Keypad -->
+            <div class="keypad">
+                <button class="btn action-btn" data-action="clear">AC</button>
+                <button class="btn action-btn" data-action="delete">DEL</button>
+                <button class="btn operator" data-action="percent">%</button>
+                <button class="btn operator" data-action="divide">÷</button>
+                
+                <button class="btn number" data-number="7">7</button>
+                <button class="btn number" data-number="8">8</button>
+                <button class="btn number" data-number="9">9</button>
+                <button class="btn operator" data-action="multiply">×</button>
+                
+                <button class="btn number" data-number="4">4</button>
+                <button class="btn number" data-number="5">5</button>
+                <button class="btn number" data-number="6">6</button>
+                <button class="btn operator" data-action="subtract">-</button>
+                
+                <button class="btn number" data-number="1">1</button>
+                <button class="btn number" data-number="2">2</button>
+                <button class="btn number" data-number="3">3</button>
+                <button class="btn operator" data-action="add">+</button>
+                
+                <button class="btn number zero" data-number="0">0</button>
+                <button class="btn number" data-number=".">.</button>
+                <button class="btn equals" data-action="calculate">=</button>
+            </div>
+        </div>
+
+        <!-- History Panel -->
+        <div id="history-panel" class="history-panel hidden">
+            <h3>History</h3>
+            <div id="history-list"></div>
+            <button id="clear-history" class="clear-history-btn">Clear History</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js')
+                    .then(reg => console.log('Service Worker registered', reg))
+                    .catch(err => console.log('Service Worker registration failed', err));
+            });
+        }
+    </script>
+</body>
+</html>
