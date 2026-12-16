@@ -9,6 +9,7 @@
     --primary-color: #4a90e2;
     --accent-color: #ff6b6b;
     --operator-color: #f39c12;
+    --shift-color: #e67e22;
 }
 
 [data-theme="dark"] {
@@ -22,6 +23,7 @@
     --primary-color: #3498db;
     --accent-color: #e74c3c;
     --operator-color: #e67e22;
+    --shift-color: #d35400;
 }
 
 * {
@@ -49,7 +51,7 @@ body {
     border-radius: 20px;
     box-shadow: 9px 9px 16px var(--btn-shadow-dark), -9px -9px 16px var(--btn-shadow-light);
     width: 100%;
-    max-width: 400px;
+    max-width: 420px;
     position: relative;
 }
 
@@ -104,7 +106,7 @@ body {
     margin-bottom: 15px;
     text-align: right;
     box-shadow: inset 3px 3px 6px var(--btn-shadow-dark), inset -3px -3px 6px var(--btn-shadow-light);
-    min-height: 75px;
+    min-height: 80px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -112,7 +114,7 @@ body {
     word-wrap: break-word;
 }
 
-.previous-operand {
+.expression-operand {
     font-size: 0.85rem;
     color: #777;
     min-height: 18px;
@@ -126,7 +128,7 @@ body {
 .calculator-body {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 10px;
 }
 
 .scientific-panel {
@@ -140,8 +142,13 @@ body {
 }
 
 .scientific-panel .btn {
-    padding: 10px 0;
-    font-size: 0.85rem;
+    padding: 8px 0;
+    font-size: 0.78rem;
+}
+
+.modifier.active-shift {
+    background-color: var(--shift-color) !important;
+    color: white !important;
 }
 
 .keypad {
@@ -153,8 +160,8 @@ body {
 .btn {
     background-color: var(--btn-bg);
     border: none;
-    padding: 14px 0;
-    font-size: 1rem;
+    padding: 13px 0;
+    font-size: 0.95rem;
     font-weight: 600;
     border-radius: 10px;
     cursor: pointer;
@@ -180,7 +187,7 @@ body {
 }
 
 .zero {
-    grid-column: span 2;
+    grid-column: span 1;
 }
 
 .history-panel {
@@ -220,6 +227,11 @@ body {
     margin-bottom: 8px;
     text-align: right;
     color: #666;
+    cursor: pointer;
+}
+
+.history-item:hover {
+    color: var(--primary-color);
 }
 
 .clear-history-btn {
@@ -230,14 +242,4 @@ body {
     color: white;
     cursor: pointer;
     font-weight: bold;
-}
-
-@media (max-width: 350px) {
-    .calculator-container {
-        padding: 10px;
-    }
-    .btn {
-        padding: 12px 0;
-        font-size: 0.9rem;
-    }
 }
